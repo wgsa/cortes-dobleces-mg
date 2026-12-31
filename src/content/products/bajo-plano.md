@@ -7,17 +7,17 @@ keywords: ["piezas bajo plano", "fabricación bajo diseño", "corte láser y dob
 seoSlug: "piezas-metalicas-bajo-plano"
 ---
 
-## De su plano a la realidad técnica
-En MG nos especializamos en interpretar sus diseños y transformarlos en piezas metálicas precisas. Contamos con el criterio técnico para identificar posibles mejoras o correcciones antes de iniciar la fabricación.
+## De su plano a una pieza lista para fabricar
+En MG revisamos su plano, muestra o referencia para convertirlo en una pieza metálica precisa y funcional. También validamos la viabilidad técnica antes de iniciar, para reducir errores y retrabajos.
 
 *   Interpretación de planos en DXF, DWG o PDF.
 *   Fabricación de prototipos y piezas únicas.
 *   Producción de lotes pequeños y medianos.
 *   Desarrollos complejos que requieren precisión CNC.
 
-## El valor del Criterio Técnico
-Con cerca de 20 años en el sector, no solo fabricamos; entendemos el uso final de la pieza.
+## Lo que aporta este servicio
+Con experiencia en producción metalmecánica, ayudamos a que la pieza final cumpla con su función desde el inicio.
 
 *   **Validación:** Revisamos tolerancias y viabilidad de doblez.
-*   **Materiales:** Asesoría en la selección de materiales según el esfuerzo o ambiente.
-*   **Velocidad:** Cotizamos sus planos en tiempo récord (< 24h).
+*   **Materiales:** Orientación en la selección de materiales según el uso final.
+*   **Rapidez:** Cotización técnica en menos de 24 horas.

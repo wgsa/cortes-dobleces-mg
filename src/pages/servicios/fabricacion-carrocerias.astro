@@ -1,0 +1,43 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Imagen from '../../components/Imagen.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const parts = ['Pisos de furgón', 'Defensas', 'Guardabarros', 'Enchapes', 'Venas', 'Componentes para furgones'];
+---
+
+<MainLayout
+  title="Fabricación para carrocerías | MG Cortes & Dobleces"
+  description="Soluciones para carrocerías y furgones en Santander. Pisos, defensas, guardabarros, venas y enchapes con corte y doblado CNC."
+>
+  <section class="relative overflow-hidden pt-32 pb-18">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell grid gap-10 lg:grid-cols-[1fr_0.95fr]">
+      <div class="space-y-6">
+        <span class="eyebrow">Sector comercial</span>
+        <h1 class="section-title max-w-4xl">Fabricación para carrocerías con foco en ajuste, repetibilidad y montaje</h1>
+        <p class="section-copy">
+          Fabricamos defensas, pisos, guardabarros y componentes para furgón con buen ajuste, medidas repetibles y respuesta rápida.
+        </p>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a href="/cotizar" class="button-primary">Solicitar cotización</a>
+          <a href="/sectores/carrocerias" class="button-secondary">Ver sector carrocerías</a>
+        </div>
+      </div>
+      <div class="panel overflow-hidden">
+        <Imagen id="carrocerias" prioridad class="aspect-[16/10]" />
+        <div class="p-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Piezas frecuentes</p>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--color-text-muted)]">
+          {parts.map((part) => <li>{part}</li>)}
+        </ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteForm
+    title="Cotiza piezas para carrocerías"
+    intro="Indícanos qué pieza necesitas, medidas, material y cantidad para responderte con más criterio técnico."
+  />
+</MainLayout>

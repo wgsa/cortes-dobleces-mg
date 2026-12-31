@@ -1,0 +1,53 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import GaleriaPieza from '../components/GaleriaPieza.astro';
+import { conFoto } from '../data/piezas';
+import { productos } from '../data/galeria';
+
+const lineas = [
+  { nombre: 'Carrocerías', titulo: 'Carrocerías y furgones' },
+  { nombre: 'Agroindustria', titulo: 'Agroindustria' },
+  { nombre: 'Industrial', titulo: 'Industria y mantenimiento' },
+];
+---
+
+<MainLayout
+  title="Catálogo de piezas metálicas | MG Cortes & Dobleces"
+  description="Piezas metálicas que fabricamos en Girón, Santander: defensas, pisos, tolvas, techos para silo, cajas de desagüe, ductos, guardas y desarrollos bajo plano."
+>
+  <section class="pt-32 pb-12 md:pt-36">
+    <div class="section-shell space-y-5">
+      <h1 class="section-title max-w-4xl">Piezas que fabricamos</h1>
+      <p class="section-copy">
+        Referencias para ubicar tu requerimiento. Cada pieza se fabrica según tus medidas, material y espesor. Al final encuentras fotos de trabajos hechos en nuestro taller.
+      </p>
+    </div>
+  </section>
+
+  {lineas.map((linea) => (
+    <section class="pb-16">
+      <div class="section-shell space-y-6">
+        <h2 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{linea.titulo}</h2>
+        <div class:list={['grid grid-cols-2 gap-3 sm:gap-5', linea.nombre === 'Carrocerías' ? 'xl:grid-cols-4' : 'lg:grid-cols-3']}>
+          {productos.filter((p) => p.linea === linea.nombre).map((producto) => <ProductCard producto={producto} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section id="trabajos" class="py-20 md:py-24">
+    <div class="section-shell space-y-10">
+      <div class="space-y-4">
+        <h2 class="section-title">Trabajos de nuestro taller</h2>
+        <p class="section-copy">Recorre cada pieza: el plano, el modelo que puedes girar y la foto del trabajo terminado.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {conFoto.map((id) => <GaleriaPieza id={id} ficha />)}
+      </div>
+    </div>
+  </section>
+
+  <QuoteForm />
+</MainLayout>

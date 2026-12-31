@@ -7,12 +7,12 @@ interface Props {
 
 const {
   title = 'Cuéntanos tu requerimiento y te ayudamos a cotizarlo',
-  intro = 'Envia las especificaciones de tu proyecto y, si ya tienes plano o referencia, tenlo listo para compartirlo por WhatsApp apenas abras la conversacion.',
+  intro = 'Envia las especificaciones de tu proyecto y, si ya tienes plano o referencia, tenlo listo para compartirlo por WhatsApp apenas abras la conversación.',
   compact = false,
 } = Astro.props;
 
-const phone = import.meta.env.PUBLIC_WHATSAPP_PHONE;
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
+const phone = import.meta.env.PUBLIC_WHATSAPP_PHONE || '573177617494';
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'facturacion@cortesydoblecesmg.com';
 ---
 
 <section id="cotizar" class:list={['py-24 md:py-28', compact && 'py-0']}>
@@ -44,7 +44,7 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
       </div>
     </div>
 
-    <form class="quote-form panel relative overflow-hidden grid gap-5 p-6 sm:grid-cols-2 sm:p-9 bg-white/40 dark:bg-white/5 backdrop-blur-sm">
+    <form class="quote-form panel relative grid gap-5 overflow-hidden bg-white/40 p-6 backdrop-blur-sm dark:bg-white/5 sm:grid-cols-2 sm:p-9">
       <div class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-brand-secondary)] to-transparent"></div>
       
       <label class="space-y-2">
@@ -70,7 +70,11 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
           <option value="bigote">Bigote / Remate</option>
           <option value="piso">Piso metálico</option>
           <option value="tolva">Tolva industrial</option>
-          <option value="ducto">Ducto industrial</option>
+          <option value="techo-silo">Techo para silo</option>
+          <option value="caja-desague">Caja de desagüe</option>
+          <option value="ducto">Ducto cuadrado o rectangular</option>
+          <option value="cono">Cono o transición</option>
+          <option value="perfil">Perfil u omega</option>
           <option value="guarda">Guarda de seguridad</option>
           <option value="bajo-plano">Pieza bajo plano</option>
           <option value="otro">Otro desarrollo</option>
@@ -101,8 +105,8 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
         </select>
       </label>
 
-      <label class="space-y-2 sm:col-span-2">
-        <span class="field-label">¿Tiene plano o diseño?</span>
+      <fieldset class="space-y-2 border-0 p-0 sm:col-span-2">
+        <legend class="field-label">¿Tiene plano o diseño?</legend>
         <div class="flex items-center gap-4 mt-2">
           <label class="flex items-center gap-2 cursor-pointer">
             <input type="radio" name="tiene_plano" value="si" class="accent-[var(--color-brand-secondary)]" />
@@ -113,7 +117,7 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
             <span class="text-sm">No, solo medidas/referencia</span>
           </label>
         </div>
-      </label>
+      </fieldset>
       
       <label class="space-y-2 sm:col-span-2">
         <span class="field-label">Descripción del requerimiento</span>
@@ -122,7 +126,7 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
 
       <div class="sm:col-span-2 pt-4">
         <p class="mb-6 text-sm leading-6 text-[var(--color-text-muted)] italic">
-          * Al hacer clic en enviar, se abrirá una conversación de WhatsApp con todos los datos técnicos cargados.
+          Al enviar se abrirá WhatsApp con los datos de la solicitud. Allí podrás adjuntar el plano, dibujo o fotografías de referencia.
         </p>
         <div class="flex flex-col gap-4 sm:flex-row">
           <button type="submit" class="button-primary whatsapp-btn w-full justify-center">
@@ -175,14 +179,12 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
         .filter(([, value]) => value && String(value).trim().length > 0)
         .map(([label, value]) => `*${label}:* ${value}`);
 
-      const header = data.get('urgencia') === 'paro' 
-        ? '🚨 *URGENCIA: PARO DE PLANTA* 🚨%0A%0A' 
-        : 'Hola MG, necesito cotizar una pieza técnica:%0A%0A';
+      const header = data.get('urgencia') === 'paro'
+        ? 'URGENTE — PARO DE PLANTA\n\n'
+        : 'Hola MG, necesito cotizar una pieza técnica:\n\n';
+      const text = `${header}${fields.join('\n')}\n\nPor favor, ayúdenme con esta cotización técnica.`;
 
-      const text = header + fields.join('%0A') + 
-        '%0A%0APor favor, ayúdenme con esta cotización técnica.';
-
-      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     });
   });
 </script>
@@ -206,6 +208,10 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
       transform: scale(1);
       box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-highlight { animation: none; }
   }
 </style>
 

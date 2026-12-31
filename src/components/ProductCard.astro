@@ -1,0 +1,25 @@
+---
+import Imagen from './Imagen.astro';
+import type { Producto } from '../data/galeria';
+
+interface Props {
+  producto: Producto;
+}
+const { producto } = Astro.props;
+---
+
+<a href={producto.href} class="product-card panel group flex h-full flex-col overflow-hidden">
+  <Imagen
+    id={producto.imagen}
+    class="aspect-[4/3]"
+    imgClass="transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
+    sizes="(min-width: 1280px) 300px, 50vw"
+  />
+  <div class="flex flex-1 flex-col p-4 sm:p-5">
+    <h3 class="text-base leading-snug font-semibold sm:text-lg text-[var(--color-brand-primary)]">{producto.titulo}</h3>
+    <p class="mt-2 mb-4 hidden text-sm sm:block leading-6 text-[var(--color-text-muted)]">{producto.resumen}</p>
+    <span class="mt-auto pt-3 text-sm sm:pt-0 font-semibold text-[var(--color-link)] group-hover:text-[var(--color-accent-secondary)]">
+      Ver detalles <span aria-hidden="true">→</span>
+    </span>
+  </div>
+</a>

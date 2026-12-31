@@ -1,57 +1,63 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
+import Imagen from '../../components/Imagen.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 
 const items = [
   'Tolvas y embudos para manejo de granos',
-  'Canales y ductos de conduccion',
+  'Ductos cuadrados y canales de conducción',
+  'Conos y transiciones para descarga',
   'Bandejas recolectoras',
-  'Transportadores y soportes metalicos',
+  'Transportadores y soportes metálicos',
   'Cubiertas y piezas complementarias',
 ];
 
 const strengths = [
   {
-    title: 'Adaptacion a medidas reales',
-    description: 'Desarrollos segun requerimiento, material y contexto operativo del cliente.',
+    title: 'Adaptación a medidas reales',
+    description: 'Desarrollos según requerimiento, material y contexto operativo del cliente.',
   },
   {
     title: 'Trabajo funcional para agroindustria',
     description: 'Pensado para operaciones donde el flujo de material, la resistencia y el montaje importan.',
   },
   {
-    title: 'Integracion con corte y doblez',
-    description: 'La combinacion de ambos procesos permite fabricar piezas que responden mejor al uso final.',
+    title: 'Integración con corte y doblez',
+    description: 'La combinación de ambos procesos permite fabricar piezas que responden mejor al uso final.',
   },
 ];
 ---
 
 <MainLayout
-  title="Tolvas, ductos y canales metalicos | MG"
-  description="Fabricamos tolvas, ductos y canales metalicos en Santander para agroindustria, mantenimiento y procesos productivos con corte y doblado CNC."
+  title="Tolvas, ductos y canales metálicos | MG"
+  description="Fabricamos tolvas, ductos y canales metálicos en Santander para agroindustria, mantenimiento y procesos productivos con corte por cizalla y doblado CNC."
 >
   <section class="relative overflow-hidden pt-32 pb-18">
     <div class="absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(circle_at_top_left,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
     <div class="section-shell grid gap-10 lg:grid-cols-[1fr_0.95fr]">
       <div class="space-y-6">
-        <span class="eyebrow">Solucion agroindustrial</span>
-        <h1 class="section-title max-w-4xl">Tolvas, ductos y canales metalicos para procesos que necesitan resistencia y funcionalidad</h1>
+        <span class="eyebrow">Solución agroindustrial</span>
+        <h1 class="section-title max-w-4xl">Tolvas, ductos y canales metálicos para procesos que necesitan resistencia y funcionalidad</h1>
         <p class="section-copy">
-          Fabricamos soluciones metalicas para conduccion, manejo y soporte de material en agroindustria y operaciones productivas que necesitan piezas bien resueltas, a medida y con respuesta agil.
+          Fabricamos soluciones metálicas para conducción, manejo y soporte de material en agroindustria y operaciones productivas que necesitan piezas bien resueltas, a medida y con respuesta ágil.
         </p>
         <div class="flex flex-col gap-4 sm:flex-row">
-          <a href="/cotizar" class="button-primary">Solicitar cotizacion</a>
+          <a href="/cotizar" class="button-primary">Solicitar cotización</a>
           <a href="https://wa.me/573177617494?text=Hola%20MG,%20quiero%20cotizar%20tolvas,%20ductos%20o%20canales." class="button-secondary">Enviar requerimiento por WhatsApp</a>
         </div>
       </div>
-      <div class="panel p-7">
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Aplicacion principal</p>
+      <div class="panel overflow-hidden">
+        <Imagen id="ductos" prioridad class="aspect-[16/10]" />
+        <div class="p-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Aplicación principal</p>
         <div class="mt-5 rounded-[1.2rem] bg-[var(--color-brand-primary)] p-6 text-white">
           <h2 class="text-2xl font-semibold">Agroindustria y procesos</h2>
           <p class="mt-3 text-sm text-white/76">
             Ideal para operaciones donde se requiere conducir, descargar, almacenar o proteger material con piezas funcionales y resistentes.
           </p>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -65,11 +71,11 @@ const strengths = [
         </ul>
       </article>
       <article class="panel p-7">
-        <span class="eyebrow">Capacidad tecnica relacionada</span>
+        <span class="eyebrow">Capacidad técnica relacionada</span>
         <div class="mt-5 space-y-3 text-sm text-[var(--color-text-muted)]">
-          <p>Corte desde calibre 24 hasta 6 mm para piezas base y desarrollos.</p>
+          <p>Corte desde calibre 24 hasta 12 mm para piezas base y desarrollos.</p>
           <p>Doblado desde 1.5 mm hasta 12 mm para conformados funcionales.</p>
-          <p>Trabajo en materiales como HR, inoxidable, aluminio y otros segun requerimiento.</p>
+          <p>Trabajo en materiales como HR, inoxidable, aluminio y otros según requerimiento.</p>
         </div>
       </article>
     </div>
@@ -78,8 +84,8 @@ const strengths = [
   <section class="py-20">
     <div class="section-shell space-y-8">
       <div class="space-y-4">
-        <span class="eyebrow">Valor de la solucion</span>
-        <h2 class="section-title">Una solucion pensada para adaptarse a flujo, montaje y contexto operativo</h2>
+        <span class="eyebrow">Valor de la solución</span>
+        <h2 class="section-title">Una solución pensada para adaptarse a flujo, montaje y contexto operativo</h2>
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         {strengths.map((strength) => (
@@ -92,8 +98,18 @@ const strengths = [
     </div>
   </section>
 
+
+  <RelatedLinks
+    title="Rutas relacionadas"
+    intro="Estas páginas ayudan a profundizar el contexto de la solución y a guiar mejor al usuario."
+    links={[
+      { label: 'Agroindustria', href: '/sectores/agroindustria', description: 'Sector que más usa tolvas y ductos.' },
+      { label: 'Fabricación metálica', href: '/servicios/fabricacion-metalica', description: 'Desarrollos industriales a medida.' },
+      { label: 'Corte cizalla', href: '/servicios/corte-cizalla', description: 'Preparación de lámina y componentes.' },
+    ]}
+  />
   <QuoteForm
-    title="Solicita cotizacion para tolvas, ductos o canales"
-    intro="Comparte medidas, material, cantidad y uso final del desarrollo para ayudarte a definir una cotizacion tecnica clara."
+    title="Solicita cotización para tolvas, ductos o canales"
+    intro="Comparte medidas, material, cantidad y uso final del desarrollo para ayudarte a definir una cotización técnica clara."
   />
 </MainLayout>

@@ -1,0 +1,68 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Imagen from '../../components/Imagen.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const materials = ['HR', 'Cold Rolled', 'Hot Rolled', 'Inoxidable', 'Aluminio', 'Alfajor'];
+const uses = ['Piezas rectas', 'Preparación para doblez', 'Desarrollos bajo plano', 'Reposiciones industriales'];
+---
+
+<MainLayout
+  title="Corte Cizalla en Santander | MG Cortes & Dobleces"
+  description="Servicio de corte cizalla en Santander para corte de lámina, piezas rectas y preparación industrial con capacidad de hasta 12 mm."
+>
+  <section class="relative overflow-hidden pt-32 pb-18">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell grid gap-10 lg:grid-cols-[1fr_0.95fr]">
+      <div class="space-y-6">
+        <span class="eyebrow">Servicio especializado</span>
+        <h1 class="section-title max-w-4xl">Corte cizalla para lámina con enfoque en precisión y preparación de producción</h1>
+        <p class="section-copy">
+          Ideal para corte de lámina, piezas rectas y preparación de componentes que luego pasan a doblado, armado o ensamble.
+        </p>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a href="/cotizar" class="button-primary">Solicitar cotización</a>
+          <a href="/servicios" class="button-secondary">Ver otros servicios</a>
+        </div>
+      </div>
+      <div class="panel overflow-hidden">
+        <Imagen id="tallerCizalla" prioridad class="aspect-[16/10]" />
+        <div class="p-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Capacidad</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-[1.2rem] bg-[var(--color-brand-primary)] p-5 text-white">
+            <p class="text-sm text-white/72">Espesor máximo</p>
+            <h2 class="mt-2 text-3xl font-semibold">12 mm</h2>
+          </div>
+          <div class="rounded-[1.2rem] border border-[var(--color-border)] bg-white/70 p-5 dark:bg-white/4">
+            <p class="text-sm text-[var(--color-text-muted)]">Longitud máxima</p>
+            <h2 class="mt-2 text-3xl font-semibold text-[var(--color-brand-primary)]">3 metros</h2>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell grid gap-6 md:grid-cols-2">
+      <article class="panel p-7">
+        <span class="eyebrow">Materiales</span>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--color-text-muted)]">
+          {materials.map((material) => <li>{material}</li>)}
+        </ul>
+      </article>
+      <article class="panel p-7">
+        <span class="eyebrow">Aplicaciones</span>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--color-text-muted)]">
+          {uses.map((use) => <li>{use}</li>)}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <QuoteForm
+    title="Cotiza corte cizalla"
+    intro="Cuéntanos material, espesor, medidas y cantidad para ayudarte con una cotización técnica más rápida."
+  />
+</MainLayout>

@@ -12,49 +12,30 @@ interface Props {
 
 const {
 	title,
-	description = 'Fabricamos piezas metalicas a medida en Santander con corte y doblado CNC. Defensas, bigotes, tolvas, ductos, guardas y desarrollos bajo plano.',
-    image = '/og-image.jpg',
+	description = 'Fabricamos piezas metálicas a medida en Santander con corte por cizalla y doblado CNC. Defensas, bigotes, tolvas, ductos, guardas y desarrollos bajo plano.',
+    image = '/og-mg.jpg',
 } = Astro.props;
 
-const phone = import.meta.env.PUBLIC_WHATSAPP_PHONE;
-const siteUrl = import.meta.env.PUBLIC_SITE_URL;
+const phone = import.meta.env.PUBLIC_WHATSAPP_PHONE || '573177617494';
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://cortesydoblecesmg.com';
+const streetAddress = import.meta.env.PUBLIC_STREET_ADDRESS || 'Cll 2 #3A-39 Chimita, Girón, Santander, Colombia';
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "Cortes y Dobles MG SAS",
-  "image": `/favicon.svg`,
+  "name": "Cortes y Dobleces MG SAS",
+  "image": new URL('/og-mg.jpg', siteUrl).href,
   "url": siteUrl,
   "telephone": `+${phone}`,
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Zona Industrial",
+    "streetAddress": streetAddress,
     "addressLocality": "Girón",
     "addressRegion": "Santander",
     "addressCountry": "CO"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 7.067,
-    "longitude": -73.167
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ],
-    "opens": "07:00",
-    "closes": "17:30"
-  },
-  "sameAs": [
-    "https://www.facebook.com/cortesydoblecesmg",
-    "https://www.instagram.com/cortesydoblecesmg"
-  ]
+  "geo": { "@type": "GeoCoordinates", "latitude": 7.0950671, "longitude": -73.1708712 },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Cortes+y+dobleces+MG+SAS+Chimita+Gir%C3%B3n",
 };
 ---
 
@@ -62,19 +43,18 @@ const schema = {
 <html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 
         <!-- SEO Meta Tags -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
-        <link rel="canonical" href={Astro.url} />
+        <link rel="canonical" href={new URL(Astro.url.pathname, siteUrl)} />
 
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />

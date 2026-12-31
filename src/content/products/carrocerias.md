@@ -7,19 +7,18 @@ keywords: ["carrocerías metálicas", "componentes para furgones", "fabricación
 seoSlug: "componentes-carrocerias-metalicas-santander"
 ---
 
-## Líderes en fabricación para el sector automotor
-En MG, el sector de carrocerías es nuestra prioridad. Fabricamos todos los componentes metálicos necesarios para el ensamble de furgones, camiones y vehículos de transporte de carga en Santander.
+## Piezas para carrocerías listas para montar
+Fabricamos componentes metálicos para carrocerías, furgones y vehículos de transporte que necesitan ajuste, repetibilidad y buen terminado. Trabajamos desde planos o referencias para facilitar el ensamble.
 
-### Qué fabricamos para carrocerías:
-*   **Defensas:** Robustas y precisas.
-*   **Bigotes:** Remates de alta calidad.
-*   **Pisos:** En lámina alfajor o lisa.
-*   **Omegas y Perfiles:** Estructuras de soporte a medida.
-*   **Enchapes y Guardabarros:** Acabados funcionales.
+*   Defensas.
+*   Bigotes.
+*   Pisos.
+*   Omegas y perfiles.
+*   Enchapes y guardabarros.
 
-## Su aliado en producción
-No somos un proveedor externo, somos un aliado en su línea de producción. Entendemos que la puntualidad en la entrega de las piezas metálicas es crítica para cumplir con sus clientes finales.
+## Aporte técnico para el cliente
+Cada pieza se fabrica pensando en su montaje final y en el tiempo que la operación tiene disponible.
 
-*   **Cotización en menos de 24h.**
-*   **Entregas en 48–72 horas.**
-*   **Validación técnica de planos.**
+*   **Cotización rápida:** respuesta técnica en menos de 24 horas.
+*   **Ajuste dimensional:** validación de medidas antes de fabricar.
+*   **Soporte a producción:** piezas repetibles para lotes o reposiciones.

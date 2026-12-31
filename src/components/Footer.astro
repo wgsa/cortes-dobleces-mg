@@ -7,18 +7,21 @@ const currentYear = new Date().getFullYear();
     <div class="space-y-5">
       <img src={logoWhite.src} alt="MG Cortes & Dobleces" class="h-20 w-auto" />
       <p class="max-w-md text-sm leading-7 text-white/72">
-        Fabricamos piezas y soluciones metalicas a medida con corte y doblado CNC para automotor, agroindustria, mantenimiento industrial y construccion en Giron, Bucaramanga y Santander.
+        Fabricamos piezas y soluciones metálicas a medida con corte por cizalla y doblado CNC para automotor, agroindustria, mantenimiento industrial y construcción en Girón, Bucaramanga y Santander.
       </p>
-      <a href="/cotizar" class="button-secondary border-white/30 bg-white/8 text-white hover:bg-white/16">Solicitar cotizacion</a>
+      <a href="/cotizar" class="button-secondary border-white/30 bg-white/8 text-white hover:bg-white/16">Solicitar cotización</a>
     </div>
 
     <div class="space-y-4">
-      <h4 class="text-lg font-semibold">Navegacion</h4>
+      <h4 class="text-lg font-semibold">Navegación</h4>
       <ul class="space-y-3 text-sm text-white/72">
-        <li><a href="/#soluciones" class="transition-colors hover:text-white">Soluciones</a></li>
-        <li><a href="/#sectores" class="transition-colors hover:text-white">Sectores</a></li>
-        <li><a href="/#capacidades" class="transition-colors hover:text-white">Capacidades tecnicas</a></li>
-        <li><a href="/#proceso" class="transition-colors hover:text-white">Proceso de trabajo</a></li>
+        <li><a href="/nosotros" class="transition-colors hover:text-white">Nosotros</a></li>
+        <li><a href="/servicios" class="transition-colors hover:text-white">Servicios</a></li>
+        <li><a href="/sectores" class="transition-colors hover:text-white">Sectores</a></li>
+        <li><a href="/capacidades-tecnicas" class="transition-colors hover:text-white">Capacidades técnicas</a></li>
+        <li><a href="/proceso-de-trabajo" class="transition-colors hover:text-white">Proceso de trabajo</a></li>
+        <li><a href="/proyectos" class="transition-colors hover:text-white">Catálogo de piezas</a></li>
+        <li><a href="/recursos" class="transition-colors hover:text-white">Recursos</a></li>
         <li><a href="/cotizar" class="transition-colors hover:text-white">Cotizar</a></li>
       </ul>
     </div>
@@ -26,10 +29,10 @@ const currentYear = new Date().getFullYear();
     <div class="space-y-4">
       <h4 class="text-lg font-semibold">Contacto</h4>
       <div class="space-y-3 text-sm text-white/72">
-        <p>Cra 16C # 60 - 50, La Esmeralda, Giron - Colombia</p>
+        <p>{import.meta.env.PUBLIC_STREET_ADDRESS || 'Calle 2 # 3A-39, Chimita, Girón, Santander'}</p>
         <p>317 761 7494 / 304 531 1171</p>
         <p>facturacion@cortesydoblecesmg.com</p>
-        <p>Atencion para cotizaciones, desarrollos bajo plano y requerimientos urgentes.</p>
+        <p>Atención para cotizaciones, desarrollos bajo plano y requerimientos urgentes.</p>
       </div>
     </div>
   </div>

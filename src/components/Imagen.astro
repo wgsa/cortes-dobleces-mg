@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import { imagenes, type ImagenId, type Imagen } from '../data/galeria';
+
+interface Props {
+  id: ImagenId;
+  /** Atributo sizes: ancho que ocupa la imagen en pantalla */
+  sizes?: string;
+  prioridad?: boolean;
+  /** Oculta la etiqueta en miniaturas donde ya hay contexto */
+  etiqueta?: boolean;
+  /** Clases del marco; define aquí la proporción */
+  class?: string;
+  /** Clases de la imagen */
+  imgClass?: string;
+}
+
+const {
+  id,
+  etiqueta = true,
+  sizes = '(min-width: 1024px) 560px, 100vw',
+  prioridad = false,
+  class: className = 'aspect-[4/3] rounded-[1.35rem]',
+  imgClass = '',
+} = Astro.props;
+
+const imagen: Imagen = imagenes[id];
+---
+
+<figure class:list={['relative overflow-hidden bg-[#0b2135]', className]}>
+  <Picture
+    src={imagen.src}
+    alt={imagen.alt}
+    formats={['avif', 'webp']}
+    widths={[400, 640, 960, 1280, 1600].filter((w) => w <= imagen.src.width)}
+    sizes={sizes}
+    loading={prioridad ? 'eager' : 'lazy'}
+    fetchpriority={prioridad ? 'high' : 'auto'}
+    decoding="async"
+    pictureAttributes={{ class: 'block h-full w-full' }}
+    class={`h-full w-full object-cover ${imgClass}`}
+  />
+  {etiqueta && imagen.tipo === 'render' && (
+    <figcaption class="absolute right-2 bottom-2 sm:right-3 sm:bottom-3 rounded-full bg-[#06121e]/75 px-2.5 py-1 text-[0.68rem] font-medium leading-none text-white/85">
+      Imagen ilustrativa
+    </figcaption>
+  )}
+</figure>

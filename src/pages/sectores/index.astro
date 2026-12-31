@@ -1,0 +1,140 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Imagen from '../../components/Imagen.astro';
+import QuickLinks from '../../components/QuickLinks.astro';
+import { quickKeywordGroups } from '../../data/seo-links';
+
+const sectors = [
+  {
+    title: 'Carrocerías',
+    href: '/sectores/carrocerias',
+    description: 'Pisos de furgón, defensas, guardabarros, venas y enchapes para carrocería y transporte.',
+  },
+  {
+    title: 'Agroindustria',
+    href: '/sectores/agroindustria',
+    description: 'Tolvas, ductos, protectores y estructuras para manejo de material y operación productiva.',
+  },
+  {
+    title: 'Construcción',
+    href: '/sectores/construccion',
+    description: 'Formaletas, perfiles, cubiertas, escaleras y cerramientos para obra y montaje.',
+  },
+  {
+    title: 'Mantenimiento Industrial',
+    href: '/sectores/mantenimiento-industrial',
+    description: 'Repuestos, guardas, bandejas, gabinetes y soportes para continuidad operativa.',
+  },
+];
+
+const needs = [
+  {
+    title: 'Piezas para transporte',
+    text: 'Soluciones para carrocerías y furgones que necesitan ajuste, repetibilidad y buen terminado.',
+  },
+  {
+    title: 'Desarrollos para planta',
+    text: 'Componentes para procesos de producción, manejo de material y montaje en campo o planta.',
+  },
+  {
+    title: 'Reposiciones urgentes',
+    text: 'Piezas y repuestos para no frenar mantenimientos, entregas o trabajo en línea.',
+  },
+  {
+    title: 'Fabricación a medida',
+    text: 'Soluciones hechas según plano, referencia o necesidad puntual del cliente.',
+  },
+];
+---
+
+<MainLayout
+  title="Sectores industriales | MG Cortes & Dobleces"
+  description="Soluciones metalmecánicas para carrocerías, agroindustria, construcción y mantenimiento industrial en Santander."
+>
+  <section class="relative overflow-hidden pt-32 pb-20 md:pt-36">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+      <div class="space-y-6">
+        <span class="eyebrow">Sectores</span>
+        <h1 class="section-title max-w-4xl">Sectores industriales donde fabricamos piezas que sí se usan en operación real</h1>
+        <p class="section-copy max-w-3xl">
+          Si trabajas con transporte, planta, montaje o mantenimiento, aquí encuentras las soluciones más relacionadas con tu necesidad. Cada sector está pensado para ayudarte a llegar más rápido a la pieza correcta.
+        </p>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a href="/cotizar" class="button-primary">Solicitar cotización</a>
+          <a href="/servicios" class="button-secondary">Ver servicios</a>
+        </div>
+      </div>
+
+      <div class="panel overflow-hidden">
+        <Imagen id="defensas" prioridad class="aspect-[16/10]" />
+        <div class="p-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Solicitudes frecuentes</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-[1.2rem] bg-[var(--color-brand-primary)] p-5 text-white">
+            <h2 class="text-2xl font-semibold">Carrocerías</h2>
+            <p class="mt-2 text-sm text-white/76">Pisos, defensas, bigotes y enchapes.</p>
+          </div>
+          <div class="rounded-[1.2rem] border border-[var(--color-border)] bg-white/70 p-5 dark:bg-white/4">
+            <h2 class="text-2xl font-semibold text-[var(--color-brand-primary)]">Mantenimiento</h2>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">Guardas, repuestos y soportes.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell space-y-8">
+      <div class="space-y-4">
+        <span class="eyebrow">El sector que mejor se adapta a tu necesidad</span>
+        <h2 class="section-title">Cada sector tiene una necesidad distinta y una solución distinta</h2>
+        <p class="section-copy">
+          No todas las piezas se fabrican igual. Por eso organizamos la información para que identifiques rápido dónde encaja tu requerimiento.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {sectors.map((sector) => (
+          <a href={sector.href} class="panel group flex h-full flex-col justify-between p-7 transition duration-300 hover:-translate-y-1 hover:border-[var(--color-brand-secondary)]">
+            <div class="space-y-4">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Sector</p>
+              <h3 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{sector.title}</h3>
+              <p class="text-sm text-[var(--color-text-muted)]">{sector.description}</p>
+            </div>
+            <span class="mt-6 text-sm font-semibold text-[var(--color-brand-primary)]">Ver sector</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+      <div class="space-y-4">
+        <span class="eyebrow">¿Qué puede ayudarte a resolver?</span>
+        <h2 class="section-title">Elegimos el sector según tu operación, no según una etiqueta</h2>
+        <p class="section-copy">
+          Si todavía no tienes claro dónde encaja tu necesidad, esta guía te ayuda a orientar la solicitud con nosotros.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {needs.map((item) => (
+          <article class="panel p-6">
+            <h3 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{item.title}</h3>
+            <p class="mt-4 text-sm text-[var(--color-text-muted)]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <QuickLinks
+    eyebrow="Accesos rápidos"
+    title="Llega más rápido a la página que necesitas"
+    intro="Hemos agrupado los accesos más frecuentes para que puedas ir directo a servicios, capacidades o cotización."
+    groups={quickKeywordGroups}
+  />
+</MainLayout>

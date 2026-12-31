@@ -1,0 +1,52 @@
+---
+interface LinkItem {
+  label: string;
+  href: string;
+}
+
+interface Group {
+  title: string;
+  items: LinkItem[];
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  groups: Group[];
+}
+
+const {
+  eyebrow = 'Accesos rápidos',
+  title,
+  intro,
+  groups,
+} = Astro.props;
+---
+
+<section class="py-16 md:py-20">
+  <div class="section-shell space-y-8">
+    <div class="space-y-4">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="section-title">{title}</h2>
+      {intro && <p class="section-copy">{intro}</p>}
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {groups.map((group) => (
+        <article class="panel p-6">
+          <h3 class="text-xl font-semibold text-[var(--color-brand-primary)]">{group.title}</h3>
+          <ul class="mt-5 space-y-3 text-sm text-[var(--color-text-muted)]">
+            {group.items.map((item) => (
+              <li>
+                <a href={item.href} class="font-medium text-[var(--color-brand-primary)] hover:text-[var(--color-brand-secondary)]">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

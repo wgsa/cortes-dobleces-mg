@@ -2,22 +2,22 @@
 title: "Fabricación de tolvas metálicas en Santander | MG"
 description: "Diseño y fabricación de tolvas industriales para agroindustria y minería. Tolvas a medida con corte y doblado CNC de alta precisión."
 h1: "Fabricación de tolvas metálicas"
-category: "Industrial"
+category: "Agroindustria"
 keywords: ["tolvas metálicas", "tolvas industriales", "agroindustria", "fabricación a medida"]
 seoSlug: "fabricacion-tolvas-metalicas-santander"
 ---
 
-## Tolvas a medida para cada necesidad
-Fabricamos tolvas industriales diseñadas para el manejo de materiales, granos y líquidos. Nuestras tolvas se adaptan a las especificaciones técnicas de su planta o proyecto, garantizando un flujo eficiente y durabilidad.
+## Tolvas metálicas para cada necesidad
+Fabricamos tolvas industriales para manejo de materiales, granos y líquidos. Las adaptamos a las especificaciones de cada proyecto para lograr un flujo más eficiente y una estructura duradera.
 
 *   Tolvas cónicas y piramidales.
 *   Tolvas para descarga de granos.
 *   Tolvas de dosificación y pesaje.
 *   Revestimientos y refuerzos.
 
-## Excelencia Técnica
+## Criterio técnico aplicado
 *   **Materiales:** Acero inoxidable, Cold Rolled y Hot Rolled.
-*   **Precisión:** El doblado CNC permite geometrías complejas con ajustes perfectos.
-*   **Criterio Técnico:** Le asesoramos en la selección de espesores y refuerzos según el material a manejar.
+*   **Precisión:** El doblado CNC permite geometrías complejas con mejor ajuste.
+*   **Asesoría técnica:** Orientamos la selección de espesores y refuerzos según el material a manejar.
 
-Optimice su proceso productivo con tolvas fabricadas bajo altos estándares de calidad y tiempos de respuesta competitivos en Santander.
+Ayudamos a optimizar procesos productivos con tolvas fabricadas a medida y tiempos de respuesta competitivos.

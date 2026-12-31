@@ -1,0 +1,360 @@
+---
+import { piezas } from '../lib/pliegue';
+import { VISTA, svgPieza } from '../lib/plano';
+
+interface Props {
+  titulo?: string;
+  intro?: string;
+}
+const {
+  titulo = 'Mira cómo un plano se convierte en pieza',
+  intro = 'Trazamos el desarrollo, cortamos la lámina y hacemos cada doblez en orden. Elige una pieza y arrastra la barra para verlo a tu ritmo.',
+} = Astro.props;
+
+const inicial = piezas[0];
+const etapas = ['Plano', 'Corte', 'Doblado', 'Pieza lista'];
+---
+
+<section class="py-20 md:py-24">
+  <div class="section-shell">
+    <plano-a-pieza class="block overflow-hidden rounded-[2rem] bg-[#071624] text-white">
+      <div class="grid lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr]">
+        <div class="p-6 sm:p-9 lg:p-12 lg:pb-7">
+          <div class="space-y-4">
+            <h2 class="text-3xl font-semibold leading-tight md:text-[2.6rem]">{titulo}</h2>
+            <p class="text-white/75">{intro}</p>
+          </div>
+
+        </div>
+
+        <div class="order-last flex flex-col gap-7 p-6 sm:p-9 lg:order-none lg:col-start-1 lg:row-start-2 lg:p-12 lg:pt-0">
+          <fieldset class="m-0 border-0 p-0">
+            <legend class="mb-3 text-sm text-white/70">Pieza</legend>
+            <div class="flex flex-wrap gap-2">
+              {piezas.map((p, i) => (
+                <label class="opcion">
+                  <input type="radio" name="pieza-animada" value={p.id} checked={i === 0} class="sr-only" />
+                  <span>{p.nombre}</span>
+                </label>
+              ))}
+            </div>
+            <p class="mt-3 text-sm text-white/70" data-uso>{inicial.uso}</p>
+          </fieldset>
+
+          <ol class="etapas mt-auto">
+            {etapas.map((etapa, i) => (
+              <li><button type="button" data-etapa={i}>{etapa}</button></li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="escena relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <svg viewBox={`0 0 ${VISTA.ancho} ${VISTA.alto}`} role="img" aria-label="Animación: el plano de una lámina se traza y la lámina se dobla hasta formar la pieza" class="block w-full">
+            <g data-cuerpo set:html={svgPieza(inicial, inicial.sentidos.map(() => 90), 1)} />
+            <g data-plano class="plano"></g>
+            <text data-estado x="400" y="572" text-anchor="middle" class="estado">Pieza lista</text>
+          </svg>
+          <div class="controles" data-controles hidden>
+            <button type="button" data-play aria-label="Reproducir">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path data-icono d="M8 5v14l11-7z" /></svg>
+            </button>
+            <input type="range" min="0" max="1000" value="1000" step="5" data-barra aria-label="Avance del proceso, del plano a la pieza" />
+          </div>
+        </div>
+      </div>
+    </plano-a-pieza>
+  </div>
+</section>
+
+<script>
+  import { createDrawable, createTimeline, stagger, type Timeline } from 'animejs';
+  import { piezas, type Pieza } from '../lib/pliegue';
+  import { svgPieza, svgPlano } from '../lib/plano';
+
+  const PLAY = 'M8 5v14l11-7z';
+  const PAUSA = 'M7 5h4v14H7zM13 5h4v14h-4z';
+
+  class PlanoAPieza extends HTMLElement {
+    private tl?: Timeline;
+    private pieza: Pieza = piezas[0];
+  private vigia?: IntersectionObserver;
+    private marcas = [0, 0, 0, 0];
+    private pintar = () => {};
+
+    private el<T extends Element>(s: string) {
+      return this.querySelector<T>(s)!;
+    }
+
+    connectedCallback() {
+      const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const barra = this.el<HTMLInputElement>('[data-barra]');
+      this.el<HTMLElement>('[data-controles]').hidden = false;
+      this.armar();
+      this.ir(this.tl!.duration);
+
+      // Si la persona ya tomó el control, no arrancar solo
+      for (const tipo of ['pointerdown', 'keydown', 'input', 'click'])
+        this.addEventListener(tipo, () => this.vigia?.disconnect(), { capture: true });
+
+      this.el('[data-play]').addEventListener('click', () => {
+        const tl = this.tl!;
+        if (!tl.paused) tl.pause();
+        else if (tl.currentTime >= tl.duration - 1) tl.restart();
+        else tl.play();
+        this.icono();
+      });
+      barra.addEventListener('input', () => {
+        this.tl!.pause();
+        this.ir((Number(barra.value) / 1000) * this.tl!.duration);
+        this.icono();
+      });
+      this.querySelectorAll<HTMLButtonElement>('[data-etapa]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const etapa = Number(b.dataset.etapa);
+          this.tl!.pause();
+          if (reducido) {
+            // Sin movimiento: mostrar la etapa ya completa
+            this.ir(etapa < 3 ? this.marcas[etapa + 1] - 700 : this.tl!.duration);
+          } else {
+            this.ir(this.marcas[etapa]);
+            this.tl!.play();
+          }
+          this.icono();
+        }),
+      );
+      this.querySelectorAll<HTMLInputElement>('[name="pieza-animada"]').forEach((r) =>
+        r.addEventListener('change', () => {
+          this.pieza = piezas.find((p) => p.id === r.value)!;
+          this.el('[data-uso]').textContent = this.pieza.uso;
+          this.armar();
+          if (reducido) this.ir(this.tl!.duration);
+          else this.tl!.play();
+          this.icono();
+        }),
+      );
+
+      if (reducido) return;
+      // Arranca una sola vez, cuando la escena ya es visible
+      this.vigia = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          this.vigia?.disconnect();
+          this.tl!.restart();
+          this.icono();
+        },
+        { threshold: 0.5 },
+      );
+      this.vigia.observe(this.el('.escena'));
+    }
+
+    disconnectedCallback() {
+      this.vigia?.disconnect();
+      this.tl?.pause();
+    }
+
+    /** Salta a un instante. onUpdate corre antes de actualizar los valores, por eso se redibuja al final */
+    private ir(t: number) {
+      this.tl!.seek(t);
+      this.pintar();
+    }
+
+    private icono() {
+      const anda = !this.tl!.paused;
+      this.el('[data-icono]').setAttribute('d', anda ? PAUSA : PLAY);
+      this.el('[data-play]').setAttribute('aria-label', anda ? 'Pausar' : 'Reproducir');
+    }
+
+    private armar() {
+      this.tl?.pause();
+      const p = this.pieza;
+      const plano = this.el<SVGGElement>('[data-plano]');
+      const cuerpo = this.el<SVGGElement>('[data-cuerpo]');
+      const estado = this.el<SVGTextElement>('[data-estado]');
+      const barra = this.el<HTMLInputElement>('[data-barra]');
+      const botones = [...this.querySelectorAll<HTMLButtonElement>('[data-etapa]')];
+      plano.innerHTML = svgPlano(p);
+      const dobleces = [...plano.querySelectorAll<SVGPathElement>('.doblez')];
+
+      const e: Record<string, number> = { ejes: 0, lamina: 0, camara: 0, retiro: 0 };
+      p.sentidos.forEach((_, i) => (e[`g${i}`] = 0));
+
+      const pintar = () => {
+        const t = tl.currentTime;
+        const angulos = p.sentidos.map((_, i) => e[`g${i}`]);
+        cuerpo.innerHTML = e.lamina > 0.001 ? svgPieza(p, angulos, e.camara) : '';
+        cuerpo.style.opacity = String(e.lamina);
+        plano.style.opacity = String(1 - e.retiro);
+        dobleces.forEach((d) => {
+          const y = d.getAttribute('d')!.split(/[ H]/)[1];
+          const x = Number(d.dataset.x);
+          d.setAttribute('d', `M${x} ${y}H${x + Number(d.dataset.largo) * e.ejes}`);
+        });
+
+        const etapa = this.marcas.reduce((k, m, i) => (t >= m - 1 ? i : k), 0);
+        botones.forEach((b, i) => (i === etapa ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+        const n = p.orden.reduce((k, d, i) => (e[`g${d}`] > 0.5 ? i : k), -1);
+        const texto =
+          etapa === 0 ? 'Trazando el desarrollo'
+          : etapa === 1 ? 'Lámina cortada a medida'
+          : etapa === 2 ? (n < 0 ? 'Lámina en posición' : `Doblez ${n + 1} de ${p.orden.length} · ${Math.round(e[`g${p.orden[n]}`])}°`)
+          : 'Pieza lista';
+        if (estado.textContent !== texto) estado.textContent = texto;
+        barra.value = String(Math.round((t / tl.duration) * 1000));
+        barra.setAttribute('aria-valuetext', texto);
+      };
+
+      const tl = createTimeline({ autoplay: false, onUpdate: pintar, onComplete: () => {
+        pintar();
+        this.icono();
+      } });
+      this.tl = tl;
+
+      // 1. Plano: contorno, perforaciones, líneas de doblez y cotas
+      tl.add(createDrawable(plano.querySelectorAll('.contorno')), { draw: ['0 0', '0 1'], duration: 1500, ease: 'inOut(2)' }, 0)
+        .add(createDrawable(plano.querySelectorAll('.hueco')), { draw: ['0 0', '0 1'], duration: 450, delay: stagger(80), ease: 'inOut(2)' }, 1200)
+        .add(e, { ejes: 1, duration: 700, ease: 'inOut(2)' }, 1800)
+        .add(createDrawable(plano.querySelectorAll('.cota-linea')), { draw: ['0 0', '0 1'], duration: 500, delay: stagger(35), ease: 'out(2)' }, 2100)
+        .add(plano.querySelectorAll('text'), { opacity: [0, 1], duration: 350, delay: stagger(60), ease: 'linear' }, 2500);
+
+      // 2. Corte: la lámina aparece sobre el plano y se retiran las cotas
+      const corte = 3900;
+      tl.add(e, { lamina: 1, duration: 600, ease: 'linear' }, corte)
+        .add(e, { retiro: 1, duration: 500, ease: 'linear' }, corte + 1100);
+
+      // 3. Doblado: cambia la vista y se pliega un doblez a la vez
+      const doblado = corte + 1700;
+      tl.add(e, { camara: 1, duration: 1200, ease: 'inOut(3)' }, doblado);
+      p.orden.forEach((d, i) => tl.add(e, { [`g${d}`]: 90, duration: 950, ease: 'inOut(2)' }, doblado + 1300 + i * 1100));
+
+      // 4. Pieza terminada
+      const fin = doblado + 1300 + p.orden.length * 1100;
+      tl.add(e, { fin: [0, 1], duration: 400 }, fin);
+      this.marcas = [0, corte, doblado, fin];
+      this.pintar = pintar;
+      this.ir(0);
+    }
+  }
+
+  customElements.define('plano-a-pieza', PlanoAPieza);
+</script>
+
+<style is:global>
+  plano-a-pieza .escena {
+    background-color: #0a1d2e;
+    background-image:
+      linear-gradient(rgb(120 175 215 / 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(120 175 215 / 0.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  plano-a-pieza .plano path {
+    fill: none;
+    stroke: #d9ebf6;
+    stroke-width: 2;
+  }
+
+  plano-a-pieza .plano .contorno {
+    stroke-width: 3;
+  }
+
+  plano-a-pieza .plano .doblez {
+    stroke: #59b4e6;
+    stroke-dasharray: 16 7 4 7;
+  }
+
+  plano-a-pieza .plano .cota-linea {
+    stroke: #7fa6c2;
+    stroke-width: 1.3;
+  }
+
+  plano-a-pieza svg text {
+    fill: #cfe3f0;
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  plano-a-pieza svg .estado {
+    fill: #fff;
+    font-size: 24px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  plano-a-pieza .controles {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+
+  plano-a-pieza .controles[hidden] {
+    display: none;
+  }
+
+  plano-a-pieza [data-play] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #fff;
+    color: #003154;
+    cursor: pointer;
+  }
+
+  plano-a-pieza [data-barra] {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    background: transparent;
+    accent-color: #59b4e6;
+    cursor: grab;
+  }
+
+  plano-a-pieza .opcion span {
+    display: block;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  plano-a-pieza .opcion input:checked + span {
+    border-color: #fff;
+    background: #fff;
+    color: #003154;
+  }
+
+  plano-a-pieza .opcion input:focus-visible + span {
+    outline: 2px solid #59b4e6;
+    outline-offset: 3px;
+  }
+
+  plano-a-pieza .etapas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  plano-a-pieza .etapas button {
+    width: 100%;
+    min-height: 44px;
+    padding-top: 0.6rem;
+    border-top: 3px solid rgb(255 255 255 / 0.22);
+    color: rgb(255 255 255 / 0.72);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  plano-a-pieza .etapas button[aria-current] {
+    border-color: #59b4e6;
+    color: #fff;
+  }
+</style>

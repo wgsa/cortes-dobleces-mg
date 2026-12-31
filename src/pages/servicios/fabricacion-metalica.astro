@@ -1,0 +1,39 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Imagen from '../../components/Imagen.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const items = ['Estructuras', 'Componentes', 'Piezas especiales', 'Soportes y refuerzos'];
+---
+
+<MainLayout
+  title="Fabricación metálica en Santander | MG Cortes & Dobleces"
+  description="Fabricación metálica a medida en Santander para componentes industriales, estructuras y desarrollos especiales."
+>
+  <section class="relative overflow-hidden pt-32 pb-18">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell grid gap-10 lg:grid-cols-[1fr_0.95fr]">
+      <div class="space-y-6">
+        <span class="eyebrow">Servicio especializado</span>
+        <h1 class="section-title max-w-4xl">Fabricación metálica para resolver necesidades industriales específicas</h1>
+        <p class="section-copy">
+          Cuando necesitas más que un corte o un doblez puntual, fabricamos la pieza completa: estructuras, soportes, refuerzos y componentes a la medida de tu proyecto.
+        </p>
+      </div>
+      <div class="panel overflow-hidden">
+        <Imagen id="bajoPlano" prioridad class="aspect-[16/10]" />
+        <div class="p-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Lo que cubrimos</p>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--color-text-muted)]">
+          {items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteForm
+    title="Cotiza fabricación metálica"
+    intro="Si tienes un plano, referencia o necesidad industrial concreta, compártenos el detalle y te ayudamos a evaluar la fabricación."
+  />
+</MainLayout>

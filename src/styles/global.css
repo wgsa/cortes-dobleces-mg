@@ -27,7 +27,7 @@
   --color-accent-primary: var(--color-brand-primary);
   --color-accent-secondary: var(--color-brand-secondary);
   --color-accent-soft: rgba(25, 124, 177, 0.12);
-  --color-nav-bg: rgba(255, 255, 255, 0.78);
+  --color-nav-bg: rgba(255, 255, 255, 0.95);
   --color-nav-border: rgba(0, 49, 84, 0.08);
   --color-input-bg: rgba(255, 255, 255, 0.96);
   --color-input-text: var(--color-brand-charcoal);
@@ -264,4 +264,41 @@
 
 .dark [class*="dark:bg-white/4"] {
   background-color: var(--color-surface-muted) !important;
+}
+
+/* Contenido markdown de las fichas de producto */
+.prose h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-heading-strong);
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose li {
+  color: var(--color-text-muted);
+}
+
+.prose ul {
+  margin: 1.25rem 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.prose li {
+  margin: 0.5rem 0;
+  line-height: 1.7;
+}
+
+.prose li::marker {
+  color: var(--color-accent-secondary);
+}
+
+.prose strong {
+  color: var(--color-heading-strong);
 }

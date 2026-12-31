@@ -1,0 +1,125 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Imagen from '../components/Imagen.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+
+const rows = [
+  {
+    name: 'Corte cizalla',
+    capacity: 'Hasta 12 mm',
+    length: 'Longitud máxima de 3 metros',
+    note: 'Ideal para corte de lámina, preparación de piezas y trabajos rectos con buen control dimensional.',
+  },
+  {
+    name: 'Doblez CNC',
+    capacity: 'Hasta 1/2"',
+    length: 'Longitud máxima de 3.20 metros',
+    note: 'Pensado para plegado de componentes, piezas de carrocería y desarrollos con precisión.',
+  },
+  {
+    name: 'Materiales de trabajo',
+    capacity: 'HR, Cold Rolled, Hot Rolled',
+    length: 'Inoxidable, aluminio y alfajor',
+    note: 'Trabajamos distintos materiales según el uso final, la resistencia requerida y el tipo de pieza.',
+  },
+];
+
+const applications = [
+  'Piezas para carrocerías y furgones',
+  'Componentes para mantenimiento industrial',
+  'Tolvas, ductos y canales',
+  'Piezas bajo plano y desarrollos a medida',
+];
+---
+
+<MainLayout
+  title="Capacidades técnicas | MG Cortes & Dobleces"
+  description="Conoce las capacidades técnicas reales de MG: espesores, longitudes, materiales y procesos de fabricación metalmecánica."
+>
+  <section class="relative overflow-hidden pt-32 pb-20 md:pt-36">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+      <div class="space-y-6">
+        <span class="eyebrow">Capacidades</span>
+        <h1 class="section-title max-w-4xl">Capacidad técnica clara para que sepas si tu pieza se puede fabricar</h1>
+        <p class="section-copy max-w-3xl">
+          Aquí ves de forma rápida los espesores, longitudes y materiales con los que trabajamos. Eso te ayuda a validar si tu requerimiento encaja con nuestro proceso antes de cotizar.
+        </p>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a href="/cotizar" class="button-primary">Solicitar cotización</a>
+          <a href="/servicios" class="button-secondary">Ver servicios</a>
+        </div>
+      </div>
+
+      <div class="panel overflow-hidden">
+        <Imagen id="tallerGeneral" prioridad class="aspect-[16/10]" />
+        <div class="p-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Lo que más revisan los clientes</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-[1.2rem] bg-[var(--color-brand-primary)] p-5 text-white">
+            <h2 class="text-2xl font-semibold">Corte de lámina</h2>
+            <p class="mt-2 text-sm text-white/76">Hasta 12 mm y 3 metros.</p>
+          </div>
+          <div class="rounded-[1.2rem] border border-[var(--color-border)] bg-white/70 p-5 dark:bg-white/4">
+            <h2 class="text-2xl font-semibold text-[var(--color-brand-primary)]">Doblez CNC</h2>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">Hasta 1/2" y 3.20 metros.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell">
+      <div class="panel overflow-hidden">
+        <div class="grid gap-px bg-[var(--color-border)] lg:grid-cols-3">
+          {rows.map((row) => (
+            <article class="bg-[var(--color-bg-secondary)] p-7">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">{row.name}</p>
+              <h2 class="mt-4 text-2xl font-semibold text-[var(--color-brand-primary)]">{row.capacity}</h2>
+              <p class="mt-3 text-sm text-[var(--color-text-muted)]">{row.length}</p>
+              <p class="mt-4 text-sm leading-7 text-[var(--color-text-muted)]">{row.note}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+      <div class="space-y-4">
+        <span class="eyebrow">Aplicaciones frecuentes</span>
+        <h2 class="section-title">Lo que suele fabricar la mayoría de nuestros clientes</h2>
+        <p class="section-copy">
+          Estas capacidades se usan especialmente en trabajos de carrocería, mantenimiento industrial y desarrollos metálicos a medida.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {applications.map((item) => (
+          <article class="panel p-6">
+            <h3 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{item}</h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks
+    title="Rutas que normalmente van con esta información"
+    intro="Si ya revisaste capacidades, estos accesos te llevan a la siguiente etapa más útil."
+    links={[
+      { label: 'Servicios', href: '/servicios', description: 'Corte, doblado y fabricación a medida.' },
+      { label: 'Sectores', href: '/sectores', description: 'Carrocerías, agroindustria, construcción y mantenimiento.' },
+      { label: 'Cotizar', href: '/cotizar', description: 'Comparte tu requerimiento y te ayudamos a responder.' },
+    ]}
+  />
+
+  <QuoteForm
+    title="Cotiza con base en nuestras capacidades"
+    intro="Si ya validaste que tu requerimiento encaja, envíanos medidas, material, cantidad y plazo para ayudarte a cotizar con más precisión."
+  />
+</MainLayout>

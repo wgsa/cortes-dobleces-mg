@@ -7,16 +7,16 @@ keywords: ["guardas industriales", "protecciones de seguridad", "seguridad en m�
 seoSlug: "guardas-industriales-metalicas"
 ---
 
-## Seguridad y Protección en Planta
-Fabricamos guardas de seguridad metálicas para proteger a sus operarios y equipos. Diseñamos y fabricamos protecciones a medida que cumplen con los requisitos técnicos y de seguridad industrial de su planta.
+## Guardas de seguridad para maquinaria
+Fabricamos guardas metálicas para proteger operarios y equipos. Son piezas pensadas para cubrir partes móviles, mejorar seguridad y facilitar el mantenimiento.
 
 *   Guardas para bandas transportadoras.
 *   Protecciones para motores y partes móviles.
 *   Cercados y divisiones metálicas de seguridad.
 *   Guardas con mirillas o accesos rápidos.
 
-## Respuesta a Urgencias
-Sabemos que una guarda dañada puede significar el paro de una máquina por seguridad. En MG priorizamos la fabricación de repuestos y guardas urgentes para mantener su operación continua.
+## Repuestos y protecciones urgentes
+Sabemos que una guarda dañada puede frenar una máquina. Por eso damos prioridad a este tipo de trabajos cuando se necesita recuperar operación con rapidez.
 
 *   Fabricación robusta en lámina Cold Rolled o Inoxidable.
 *   Diseño funcional para facilitar el mantenimiento.

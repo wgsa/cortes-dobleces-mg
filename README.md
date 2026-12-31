@@ -52,7 +52,9 @@ El contenido estático se generará en la carpeta `dist/`, listo para ser subido
 
 ## 📂 Estructura de Contenidos
 
-Los productos y soluciones se gestionan desde `src/content/products/`. Para añadir un nuevo producto, crea un archivo `.md` siguiendo el esquema definido en `src/content/config.ts`.
+Las imágenes del sitio se gestionan desde `src/data/galeria.ts` (ver `docs/FOTOGRAFIAS.md`).
+
+Los productos y soluciones se gestionan desde `src/content/products/`. Para añadir un nuevo producto, crea un archivo `.md` siguiendo el esquema definido en `src/content.config.ts`.
 
 ---
 

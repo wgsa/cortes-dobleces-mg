@@ -1,0 +1,370 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Imagen from '../components/Imagen.astro';
+import type { ImagenId } from '../data/galeria';
+
+const differentiators = [
+  {
+    title: 'Precisión CNC',
+    description: 'Fabricación exacta con control dimensional y acabados de calidad.',
+  },
+  {
+    title: 'Cumplimiento',
+    description: 'Entregas oportunas y procesos organizados para sostener tu operación.',
+  },
+  {
+    title: 'Soluciones a medida',
+    description: 'Fabricación personalizada según planos, referencias y requerimientos.',
+  },
+  {
+    title: 'Optimización técnica',
+    description: 'Validamos diseños para reducir costos, errores y retrabajos.',
+  },
+  {
+    title: 'Experiencia metalmecánica',
+    description: 'Capacidad para atender piezas, componentes y desarrollos de varios sectores.',
+  },
+];
+
+const sectors = [
+  {
+    title: 'Automotor y carrocerías',
+    bullets: ['pisos de furgón', 'venas', 'defensas', 'guardabarros', 'enchapes', 'ambientes controlados'],
+  },
+  {
+    title: 'Agroindustria',
+    bullets: ['tolvas', 'ductos', 'protectores', 'estructuras'],
+  },
+  {
+    title: 'Mantenimiento industrial',
+    bullets: ['repuestos', 'guardas', 'bandejas', 'gabinetes', 'soportes'],
+  },
+  {
+    title: 'Construcción',
+    bullets: ['formaletas', 'perfiles', 'cubiertas', 'escaleras', 'cerramientos'],
+  },
+];
+
+const capabilities = [
+  {
+    name: 'Corte cizalla',
+    spec: 'Capacidad de corte hasta 12 mm y longitud máxima de 3 metros.',
+  },
+  {
+    name: 'Doblez CNC',
+    spec: 'Capacidad de plegado hasta 1/2" y longitud máxima de 3.20 metros.',
+  },
+  {
+    name: 'Materiales',
+    spec: 'HR, Cold Rolled, Hot Rolled, inoxidable, aluminio y alfajor.',
+  },
+];
+
+const process = [
+  {
+    step: '01',
+    title: 'Cotización técnica rápida',
+    description: 'Respuesta ágil y análisis técnico en menos de 24 horas.',
+  },
+  {
+    step: '02',
+    title: 'Validación y optimización',
+    description: 'Revisión de planos y mejoras para optimizar fabricación.',
+  },
+  {
+    step: '03',
+    title: 'Producción CNC',
+    description: 'Fabricación precisa con control de calidad.',
+  },
+  {
+    step: '04',
+    title: 'Entrega puntual',
+    description: 'Verificación dimensional y cumplimiento en tiempos.',
+  },
+];
+
+const gallery: { titulo: string; imagen: ImagenId }[] = [
+  { titulo: 'Nuestro taller en Chimita', imagen: 'tallerGeneral' },
+  { titulo: 'Plegadora CNC Monteguez', imagen: 'tallerPlegadora' },
+  { titulo: 'Cizalla ADH', imagen: 'tallerCizalla' },
+];
+
+const phone = import.meta.env.PUBLIC_WHATSAPP_PHONE;
+---
+
+<MainLayout
+  title="Nosotros | MG Cortes & Dobleces"
+  description="Somos una empresa de corte por cizalla, doblado CNC y plegado de lámina en Santander. Conoce nuestra capacidad técnica, sectores atendidos y proceso de trabajo."
+>
+  <section class="relative overflow-hidden pt-32 pb-20 md:pt-36">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[42rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.22),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell grid gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:items-center">
+      <div class="space-y-8">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <div class="space-y-6">
+          <h1 class="hero-title max-w-5xl">
+            Un taller metalmecánico que convierte planos en piezas listas para montar
+          </h1>
+          <p class="hero-copy">
+            En MG Cortes & Dobleces combinamos lectura técnica, corte por cizalla y doblado CNC para fabricar piezas a medida. Antes de producir, revisamos el requerimiento para entender medidas, material y uso final.
+          </p>
+        </div>
+        <div class="rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Lo que nos diferencia</p>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-[var(--color-text-muted)]">
+            <li>• Leemos planos y referencias con criterio técnico.</li>
+            <li>• Optimizamos soluciones para fabricar mejor desde el inicio.</li>
+            <li>• Respondemos con enfoque en cumplimiento y continuidad operativa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel relative overflow-hidden p-7 sm:p-9">
+        <div class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-brand-secondary)] to-transparent"></div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="rounded-[1.5rem] bg-[var(--color-brand-primary)] p-6 text-white sm:col-span-2">
+            <p class="text-sm font-semibold uppercase tracking-[0.22em] text-white/70">Antes de fabricar</p>
+            <div class="mt-6 grid gap-5 md:grid-cols-3">
+              <div>
+                <p class="text-sm text-white/60">01</p>
+                <h2 class="mt-2 text-xl font-semibold">Entendemos la pieza</h2>
+                <p class="mt-2 text-sm text-white/76">Revisamos medidas, uso y contexto de montaje.</p>
+              </div>
+              <div>
+                <p class="text-sm text-white/60">02</p>
+                <h2 class="mt-2 text-xl font-semibold">Validamos viabilidad</h2>
+                <p class="mt-2 text-sm text-white/76">Ajustamos el diseño para producir con más precisión.</p>
+              </div>
+              <div>
+                <p class="text-sm text-white/60">03</p>
+                <h2 class="mt-2 text-xl font-semibold">Fabricamos con control</h2>
+                <p class="mt-2 text-sm text-white/76">CNC, repetibilidad y verificación dimensional.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-6">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-brand-secondary)]">Cobertura</p>
+            <h2 class="mt-3 text-2xl font-semibold text-[var(--color-brand-primary)]">Santander y Colombia</h2>
+            <p class="mt-3 text-sm text-[var(--color-text-muted)]">Atendemos proyectos industriales y metalmecánicos con foco local y capacidad de entrega confiable.</p>
+          </div>
+
+          <div class="surface-card rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-6">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-brand-secondary)]">Tiempo de respuesta</p>
+            <h2 class="mt-3 text-2xl font-semibold text-[var(--color-brand-primary)]">Menos de 24 horas</h2>
+            <p class="mt-3 text-sm text-[var(--color-text-muted)]">Cotización técnica ágil para compras, mantenimiento y decisiones rápidas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-10 md:pb-14">
+    <div class="section-shell">
+      <div class="panel grid gap-4 p-6 md:grid-cols-5 md:p-8">
+        <div class="surface-card rounded-[1.25rem] border border-[var(--color-border)] p-4 text-center text-sm font-semibold text-[var(--color-brand-primary)] dark:bg-white/4">
+          Corte por cizalla
+        </div>
+        <div class="surface-card rounded-[1.25rem] border border-[var(--color-border)] p-4 text-center text-sm font-semibold text-[var(--color-brand-primary)] dark:bg-white/4">
+          Doblado CNC
+        </div>
+        <div class="surface-card rounded-[1.25rem] border border-[var(--color-border)] p-4 text-center text-sm font-semibold text-[var(--color-brand-primary)] dark:bg-white/4">
+          Plegado de lámina
+        </div>
+        <div class="surface-card rounded-[1.25rem] border border-[var(--color-border)] p-4 text-center text-sm font-semibold text-[var(--color-brand-primary)] dark:bg-white/4">
+          Fabricación metálica
+        </div>
+        <div class="surface-card rounded-[1.25rem] border border-[var(--color-border)] p-4 text-center text-sm font-semibold text-[var(--color-brand-primary)] dark:bg-white/4">
+          Metalmecánica
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="section-shell grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+      <div class="space-y-5">
+        <span class="eyebrow">Quiénes somos</span>
+        <h2 class="section-title">Una empresa especializada en soluciones industriales precisas y eficientes</h2>
+        <p class="section-copy">
+          Somos una empresa especializada en corte y plegado de lámina mediante tecnología CNC, enfocada en ofrecer soluciones precisas, eficientes y con altos estándares de calidad.
+        </p>
+        <p class="section-copy">
+          Trabajamos para industrias que requieren cumplimiento, exactitud y fabricación metálica confiable, desarrollando piezas y componentes adaptados a cada necesidad.
+        </p>
+      </div>
+
+      <div class="panel grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
+        <article class="rounded-[1.4rem] border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Misión</p>
+          <p class="mt-4 text-[1.02rem] leading-7 text-[var(--color-text-muted)]">
+            Brindar soluciones de corte y plegado CNC con precisión, calidad y cumplimiento, aportando valor al sector metalmecánico.
+          </p>
+        </article>
+        <article class="rounded-[1.4rem] border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Visión</p>
+          <p class="mt-4 text-[1.02rem] leading-7 text-[var(--color-text-muted)]">
+            Consolidarnos como un aliado estratégico en el sector metalmecánico mediante innovación, crecimiento y mejora continua.
+          </p>
+        </article>
+        <div class="sm:col-span-2 rounded-[1.4rem] bg-[var(--color-brand-primary)] p-6 text-white">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/70">Lo que nos define</p>
+          <p class="mt-4 text-lg leading-8 text-white/82">
+            Nos caracteriza el trabajo serio, el cumplimiento y la calidad en cada fabricación. En MG Cortes & Dobleces asumimos cada proyecto con compromiso, buscando siempre entregar soluciones precisas y bien terminadas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="section-shell space-y-10">
+      <div class="space-y-5">
+        <span class="eyebrow">Diferenciales</span>
+        <h2 class="section-title">Por qué elegir MG Cortes & Dobleces</h2>
+        <p class="section-copy">
+          Nuestra propuesta combina precisión técnica, respuesta comercial y capacidad real de fabricación para que cada proyecto avance con menos fricción.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {differentiators.map((item, index) => (
+          <article class="panel flex h-full flex-col gap-5 p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-lg font-semibold text-[var(--color-brand-primary)]">
+              {String(index + 1).padStart(2, '0')}
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{item.title}</h3>
+              <p class="text-sm text-[var(--color-text-muted)]">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="section-shell space-y-10">
+      <div class="space-y-5">
+        <span class="eyebrow">Sectores que atendemos</span>
+        <h2 class="section-title">Sectores donde la precisión y el tiempo de respuesta sí hacen diferencia</h2>
+        <p class="section-copy">
+          Cada sector tiene exigencias distintas. Adaptamos el diseño, el corte y el doblado para que la pieza funcione en su contexto real.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {sectors.map((sector) => (
+          <article class="panel p-7">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Sector</p>
+            <h3 class="mt-4 text-2xl font-semibold text-[var(--color-brand-primary)]">{sector.title}</h3>
+            <ul class="mt-5 grid gap-3 text-sm text-[var(--color-text-muted)] sm:grid-cols-2">
+              {sector.bullets.map((bullet) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 text-[var(--color-brand-secondary)]">•</span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="capacidades" class="py-24 md:py-28">
+    <div class="section-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div class="space-y-5">
+        <span class="eyebrow">Capacidades técnicas</span>
+        <h2 class="section-title">Capacidad productiva para piezas industriales exigentes</h2>
+        <p class="section-copy">
+          Esta es la información que más confianza genera en clientes industriales: límites claros, procesos precisos y materiales que sí trabajamos.
+        </p>
+      </div>
+
+      <div class="panel overflow-hidden">
+        <div class="grid gap-px bg-[var(--color-border)] md:grid-cols-3">
+          {capabilities.map((item) => (
+            <article class="bg-[var(--color-bg-secondary)] p-6">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">{item.name}</p>
+              <p class="mt-4 text-[1.02rem] leading-7 text-[var(--color-text-muted)]">{item.spec}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="py-24 md:py-28">
+    <div class="section-shell space-y-10">
+      <div class="space-y-5">
+        <span class="eyebrow">Proceso de trabajo</span>
+        <h2 class="section-title">Un flujo de trabajo pensado para responder rápido y fabricar bien</h2>
+        <p class="section-copy">
+          La claridad en el proceso reduce errores, mejora tiempos y hace que la cotización avance más rápido.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-4">
+        {process.map((item) => (
+          <article class="panel h-full p-7">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">{item.step}</p>
+            <h3 class="mt-4 text-2xl font-semibold text-[var(--color-brand-primary)]">{item.title}</h3>
+            <p class="mt-4 text-sm text-[var(--color-text-muted)]">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="section-shell space-y-10">
+      <div class="space-y-5">
+        <span class="eyebrow">Nuestro taller</span>
+        <h2 class="section-title">Aquí se cortan y doblan tus piezas</h2>
+        <p class="section-copy">
+          Trabajamos con maquinaria propia en Chimita, Girón. Puedes visitarnos y revisar tu pieza con nosotros.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {gallery.map((item) => (
+          <article class="panel overflow-hidden">
+            <Imagen id={item.imagen} class="aspect-[4/3]" sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" />
+            <h3 class="p-5 text-lg font-semibold text-[var(--color-brand-primary)]">{item.titulo}</h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="section-shell">
+      <div class="grid gap-10 overflow-hidden rounded-[2rem] bg-[var(--color-brand-primary)] p-7 lg:grid-cols-[1.05fr_0.95fr] lg:p-10">
+        <div class="space-y-6">
+          <span class="eyebrow">Siguiente paso</span>
+          <h2 class="section-title max-w-3xl text-white dark:text-white">
+            ¿Necesitas piezas metálicas fabricadas con precisión?
+          </h2>
+          <p class="max-w-2xl text-[1.04rem] leading-8 text-white/78">
+            Nuestro equipo está listo para ayudarte en tu próximo proyecto con corte por cizalla, doblado CNC, plegado de lámina y fabricación metálica para sectores industriales en Santander.
+          </p>
+          <div class="flex flex-col gap-4 sm:flex-row">
+            <a href="/cotizar" class="button-secondary border-white/20 bg-white/8 text-white hover:bg-white/16">Solicitar cotización</a>
+            <a href={`https://wa.me/${phone}?text=Hola%20MG,%20quiero%20cotizar%20un%20proyecto%20industrial.`} class="button-primary">Contactar por WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="rounded-[1.5rem] border border-white/10 bg-white/8 p-6 text-white backdrop-blur">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/68">Lo que entregamos</p>
+          <ul class="mt-6 space-y-4 text-sm leading-7 text-white/78">
+            <li>• Respuesta técnica y comercial clara.</li>
+            <li>• Fabricación precisa con enfoque industrial.</li>
+            <li>• Soluciones a medida según plano o referencia.</li>
+            <li>• Cumplimiento en tiempos y verificación dimensional.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

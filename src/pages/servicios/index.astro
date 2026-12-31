@@ -1,0 +1,212 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Imagen from '../../components/Imagen.astro';
+import type { ImagenId } from '../../data/galeria';
+
+const services: { title: string; href: string; imagen: ImagenId; description: string }[] = [
+  {
+    title: 'Corte Cizalla',
+    href: '/servicios/corte-cizalla',
+    imagen: 'cizalla',
+    description: 'Para piezas rectas, preparaciones y corte de lámina con medidas claras y buen control dimensional.',
+  },
+  {
+    title: 'Doblado CNC',
+    href: '/servicios/doblado-cnc',
+    imagen: 'plegadora',
+    description: 'Para plegado de lámina y componentes que necesitan precisión, repetibilidad y mejor ajuste.',
+  },
+  {
+    title: 'Fabricación Metálica',
+    href: '/servicios/fabricacion-metalica',
+    imagen: 'guardas',
+    description: 'Para piezas, refuerzos, soportes y desarrollos metálicos hechos a la medida del proyecto.',
+  },
+  {
+    title: 'Fabricación para Carrocerías',
+    href: '/servicios/fabricacion-carrocerias',
+    imagen: 'defensas',
+    description: 'Para pisos, defensas, guardabarros, enchapes y componentes de furgón o carrocería.',
+  },
+  {
+    title: 'Piezas Bajo Plano',
+    href: '/soluciones/piezas-bajo-plano',
+    imagen: 'bajoPlano',
+    description: 'Cuando ya tienes un plano, una referencia o una muestra y necesitas fabricar exactamente esa pieza.',
+  },
+  {
+    title: 'Tolvas, Ductos y Canales',
+    href: '/soluciones/tolvas-ductos-y-canales',
+    imagen: 'tolvas',
+    description: 'Para conducción, protección y manejo de material en agroindustria, planta o mantenimiento.',
+  },
+];
+
+const situations = [
+  {
+    title: 'Necesitas una pieza urgente',
+    text: 'Te ayudamos a revisar la viabilidad y definir la mejor ruta para no frenar tu operación.',
+  },
+  {
+    title: 'Tienes plano o referencia',
+    text: 'Leemos el requerimiento, validamos materiales y respondemos con una cotización técnica más útil.',
+  },
+  {
+    title: 'Buscas una solución para carrocerías',
+    text: 'Te orientamos hacia defensas, pisos, bigotes, enchapes o el componente exacto que necesitas.',
+  },
+  {
+    title: 'Necesitas fabricar por lotes',
+    text: 'Trabajamos pedidos repetitivos con consistencia visual y dimensional para montaje o despacho.',
+  },
+];
+
+const workflow = [
+  {
+    step: '01',
+    title: 'Nos compartes el requerimiento',
+    description: 'Plano, referencia, medidas, material o una foto de la pieza.',
+  },
+  {
+    step: '02',
+    title: 'Revisamos y te orientamos',
+    description: 'Te ayudamos a definir la mejor opción de fabricación según el caso.',
+  },
+  {
+    step: '03',
+    title: 'Cotizamos y producimos',
+    description: 'Con información clara, avanzamos más rápido hacia fabricación y entrega.',
+  },
+];
+---
+
+<MainLayout
+  title="Servicios metalmecánicos | MG Cortes & Dobleces"
+  description="Conoce los servicios de corte, doblado y fabricación metálica de MG Cortes & Dobleces en Santander."
+>
+  <section class="relative overflow-hidden pt-32 pb-20 md:pt-36">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+      <div class="space-y-6">
+        <span class="eyebrow">Servicios</span>
+        <h1 class="section-title max-w-4xl">Servicios metálicos para fabricar piezas con rapidez y precisión</h1>
+        <p class="section-copy max-w-3xl">
+          En MG fabricamos piezas metálicas a medida para carrocerías, industria y proyectos especiales. Trabajamos con corte, doblado y soluciones que responden bien en operación real.
+        </p>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a href="/cotizar" class="button-primary">Solicitar cotización</a>
+          <a href="https://wa.me/573177617494?text=Hola%20MG,%20quiero%20cotizar%20un%20servicio%20metalico." class="button-secondary">Hablar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="panel overflow-hidden">
+        <Imagen id="plegadora" prioridad class="aspect-[16/10]" />
+        <div class="p-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Solicitudes frecuentes</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-[1.2rem] bg-[var(--color-brand-primary)] p-5 text-white">
+            <h2 class="text-2xl font-semibold">Piezas para carrocerías</h2>
+            <p class="mt-2 text-sm text-white/76">Defensas, pisos, bigotes, guardabarros y enchapes.</p>
+          </div>
+          <div class="rounded-[1.2rem] border border-[var(--color-border)] bg-white/70 p-5 dark:bg-white/4">
+            <h2 class="text-2xl font-semibold text-[var(--color-brand-primary)]">Piezas bajo plano</h2>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">Repetición, ajuste y fabricación a medida.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell space-y-8">
+      <div class="space-y-4">
+        <span class="eyebrow">Elige el servicio que necesitas</span>
+        <h2 class="section-title">Explora el servicio que mejor se adapta a tu necesidad</h2>
+        <p class="section-copy">
+          Cada servicio responde a una necesidad distinta. Si no tienes claro cuál te conviene, también te ayudamos a definirlo.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {services.map((service) => (
+          <a href={service.href} class="panel group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-[var(--color-brand-secondary)]">
+            <Imagen id={service.imagen} class="aspect-[4/3]" sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" />
+            <div class="space-y-3 p-7 pb-0">
+              <h3 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{service.title}</h3>
+              <p class="text-sm text-[var(--color-text-muted)]">{service.description}</p>
+            </div>
+            <span class="mt-auto p-7 pt-5 text-sm font-semibold text-[var(--color-brand-primary)]">Ver detalle</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell grid gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:items-start">
+      <div class="space-y-4">
+        <span class="eyebrow">Cómo elegir</span>
+        <h2 class="section-title">Te ayudamos a ubicar el servicio adecuado según lo que necesites fabricar</h2>
+        <p class="section-copy">
+          No siempre el cliente llega con el nombre exacto del servicio. Por eso organizamos la oferta de una forma práctica y fácil de entender.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {situations.map((item) => (
+          <article class="panel p-6">
+            <h3 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{item.title}</h3>
+            <p class="mt-4 text-sm text-[var(--color-text-muted)]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="section-shell space-y-8">
+      <div class="space-y-4">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 class="section-title">Un proceso simple para avanzar sin perder tiempo</h2>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-3">
+        {workflow.map((item) => (
+          <article class="panel p-7">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">{item.step}</p>
+            <h3 class="mt-4 text-2xl font-semibold text-[var(--color-brand-primary)]">{item.title}</h3>
+            <p class="mt-4 text-sm text-[var(--color-text-muted)]">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="section-shell">
+      <div class="grid gap-8 overflow-hidden rounded-[2rem] bg-[var(--color-brand-primary)] p-7 lg:grid-cols-[1.05fr_0.95fr] lg:p-10">
+        <div class="space-y-5">
+          <span class="eyebrow">Siguiente paso</span>
+          <h2 class="section-title max-w-3xl text-white dark:text-white">Cuéntanos qué necesitas y te ayudamos a elegir la mejor opción</h2>
+          <p class="max-w-2xl text-[1.04rem] leading-8 text-white/78">
+            Si ya tienes plano, referencia o una foto de la pieza, compártenos esa información y te ayudaremos a validar material, proceso y tiempos.
+          </p>
+          <div class="flex flex-col gap-4 sm:flex-row">
+            <a href="/cotizar" class="button-secondary border-white/20 bg-white/8 text-white hover:bg-white/16">Solicitar cotización</a>
+            <a href="/recursos" class="button-primary">Ver rutas rápidas</a>
+          </div>
+        </div>
+
+        <div class="rounded-[1.5rem] border border-white/10 bg-white/8 p-6 text-white backdrop-blur">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/68">Ideal para</p>
+          <ul class="mt-6 space-y-4 text-sm leading-7 text-white/78">
+            <li>• compras y abastecimiento</li>
+            <li>• mantenimiento industrial</li>
+            <li>• talleres de carrocería</li>
+            <li>• desarrollos a medida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

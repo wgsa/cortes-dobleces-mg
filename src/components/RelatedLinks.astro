@@ -1,0 +1,43 @@
+---
+interface LinkItem {
+  label: string;
+  href: string;
+  description?: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  links: LinkItem[];
+}
+
+const {
+  eyebrow = 'Relacionadas',
+  title,
+  intro,
+  links,
+} = Astro.props;
+---
+
+<section class="py-16 md:py-20">
+  <div class="section-shell space-y-8">
+    <div class="space-y-4">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="section-title">{title}</h2>
+      {intro && <p class="section-copy">{intro}</p>}
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {links.map((link) => (
+        <a href={link.href} class="panel group flex h-full flex-col justify-between p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--color-brand-secondary)]">
+          <div class="space-y-3">
+            <h3 class="text-xl font-semibold text-[var(--color-brand-primary)]">{link.label}</h3>
+            {link.description && <p class="text-sm text-[var(--color-text-muted)]">{link.description}</p>}
+          </div>
+          <span class="mt-5 text-sm font-semibold text-[var(--color-brand-primary)]">Abrir página</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

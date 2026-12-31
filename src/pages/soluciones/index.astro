@@ -1,0 +1,69 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Imagen from '../../components/Imagen.astro';
+import type { ImagenId } from '../../data/galeria';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const solutions: { label: string; href: string; imagen: ImagenId; description: string }[] = [
+  {
+    label: 'Defensas y componentes para carrocerías',
+    href: '/soluciones/defensas-y-componentes-para-carrocerias',
+    imagen: 'defensas',
+    description: 'Soluciones para defensas, bigotes, enchapes, pisos y piezas de furgón.',
+  },
+  {
+    label: 'Piezas metálicas bajo plano',
+    href: '/soluciones/piezas-bajo-plano',
+    imagen: 'bajoPlano',
+    description: 'Fabricación según plano o referencia con revisión técnica previa.',
+  },
+  {
+    label: 'Tolvas, ductos y canales',
+    href: '/soluciones/tolvas-ductos-y-canales',
+    imagen: 'tolvas',
+    description: 'Desarrollos industriales para conducción, almacenamiento y protección.',
+  },
+];
+---
+
+<MainLayout
+  title="Soluciones metalmecánicas | MG Cortes & Dobleces"
+  description="Soluciones metalmecánicas de MG: carrocerías, piezas bajo plano, tolvas, ductos y desarrollos industriales."
+>
+  <section class="relative overflow-hidden pt-32 pb-20 md:pt-36">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.18),transparent_30%),linear-gradient(180deg,#fdfbf8_0%,#f1ece3_100%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(25,124,177,0.20),transparent_25%),linear-gradient(180deg,#071624_0%,#0b1d2d_100%)]"></div>
+    <div class="section-shell space-y-6">
+      <span class="eyebrow">Soluciones</span>
+      <h1 class="section-title max-w-4xl">Soluciones reales para carrocerías e industria</h1>
+      <p class="section-copy max-w-3xl">
+        Aquí reunimos las soluciones para carrocerías, mantenimiento, agroindustria y fabricación bajo plano. Si ya sabes lo que necesitas, entra directo a la opción más cercana.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-8">
+    <div class="section-shell grid gap-6 md:grid-cols-3">
+      {solutions.map((solution) => (
+        <a href={solution.href} class="panel group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-[var(--color-brand-secondary)]">
+          <Imagen id={solution.imagen} class="aspect-[4/3]" sizes="(min-width: 768px) 33vw, 100vw" />
+          <div class="space-y-4 p-7 pb-0">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-secondary)]">Solución</p>
+            <h2 class="text-2xl font-semibold text-[var(--color-brand-primary)]">{solution.label}</h2>
+            <p class="text-sm text-[var(--color-text-muted)]">{solution.description}</p>
+          </div>
+          <span class="mt-auto p-7 pt-5 text-sm font-semibold text-[var(--color-brand-primary)]">Ver solución</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <RelatedLinks
+    title="Rutas relacionadas"
+    intro="Estas páginas te ayudan a avanzar con más claridad hacia el servicio o sector que mejor se ajusta a tu requerimiento."
+    links={[
+      { label: 'Servicios de fabricación', href: '/servicios', description: 'Corte cizalla, doblado CNC y fabricación metálica.' },
+      { label: 'Sectores industriales', href: '/sectores', description: 'Carrocerías, agroindustria, construcción y mantenimiento.' },
+      { label: 'Capacidades técnicas', href: '/capacidades-tecnicas', description: 'Espesores, longitudes y materiales de trabajo.' },
+    ]}
+  />
+</MainLayout>
